@@ -1,0 +1,17 @@
+{
+  "name": "clivemind",
+  "version": "1.0.0",
+  "description": "Personalised Stremio recommendations based on your watch history",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "fast-xml-parser": "^4.4.0",
+    "uuid": "^10.0.0"
+  }
+}
