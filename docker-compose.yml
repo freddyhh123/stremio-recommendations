@@ -1,0 +1,20 @@
+services:
+  clivemind:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "11470:11470"
+    volumes:
+      # Persist the SQLite database across container restarts
+      - clivemind_data:/app/data
+    environment:
+      PORT: 11470
+      BASE_URL: ${BASE_URL:-http://localhost:11470}
+      TMDB_API_KEY: ${TMDB_API_KEY}
+      TMDB_READ_TOKEN: ${TMDB_READ_TOKEN}
+      TRAKT_CLIENT_ID: ${TRAKT_CLIENT_ID}
+      TRAKT_CLIENT_SECRET: ${TRAKT_CLIENT_SECRET}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+volumes:
+  clivemind_data:
